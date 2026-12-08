@@ -1,50 +1,30 @@
-# Baileys monorepo
+# Dinzxx Baileys
 
-This repository hosts four npm packages developed together:
+Dinzxx Baileys is a community fork of [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys), a TypeScript library for interacting with WhatsApp Web. This repository contains the upstream monorepo source, including the Baileys library and its supporting packages.
 
-| Package | Path | Description |
-|---|---|---|
-| [`baileys`](./packages/baileys) | `packages/baileys/` | The TypeScript WhatsApp Web library. Published to npm as `baileys` (and mirrored as `@whiskeysockets/baileys`). |
-| [`@whiskeysockets/baileys-core`](./packages/core) | `packages/core/` | The Rust → WebAssembly core used by `baileys`: binary protocol, Noise, Signal, app-state and message secret crypto. Published to npm as `@whiskeysockets/baileys-core`. |
-| [`protococktail`](./packages/proto) | `packages/proto/` | WhatsApp protobuf schema and generated bindings used by `baileys`, versioned `1.<WA Web revision>.<patch>`. Published to npm as `protococktail`. |
-| [`libsignal`](./packages/libsignal) | `packages/libsignal/` | Signal sessions and sender keys over a small store interface, built on the core. Successor of libsignal-node 6.x; keeps its session storage format. Published to npm as `libsignal`. |
+> This is an unofficial, third-party project and is not affiliated with or endorsed by WhatsApp. WhatsApp may change its service at any time, so compatibility is not guaranteed.
 
-If you want to **use Baileys**, install it from npm. You don't need to clone this repo.
+## Compatibility
 
-If you want to **contribute**, read [`AGENTS.md`](./AGENTS.md). It covers setup, code style, commits, what not to touch, and how the bridge's prebuilt artifact is fetched at install time so contributors don't need a Rust toolchain.
+- **Message types:** Supports the message formats and features implemented by the Baileys version in this repository. “All messages” cannot be guaranteed; WhatsApp features and formats change over time, and some may not be available through the Web API.
+- **International numbers:** Use a WhatsApp-registered phone number in international format when requesting a pairing code (country code and number, digits only, without `+`). Whether a number can link depends on WhatsApp and the account; the library cannot make an unregistered or restricted number work.
+- **Session persistence:** Save each user's credentials privately and persistently. This can let the same client reconnect, but no library can guarantee a session will never be logged out or revoked.
 
-## Quick start (contributors)
+Use the library only with accounts you own or are authorized to manage. Follow WhatsApp's terms, respect users' consent, and do not use it for spam or unsolicited bulk messaging.
+
+## Source and setup
+
+This is a fork of the upstream Baileys monorepo, not a thin wrapper around another Baileys npm package. The source is organized as a pnpm workspace. See the upstream project's contributor documentation and package READMEs for current APIs and setup details.
 
 ```bash
 corepack enable
-pnpm install                    # postinstall fetches the pinned prebuilt core from npm
-pnpm build                      # builds libsignal, then the baileys library
-pnpm test                       # 403 unit + integration tests
-pnpm lint                       # tsc + eslint
+pnpm install
+pnpm build
+pnpm test
 ```
 
-To work on the Rust crate (needs `cargo`, `wasm-pack`, `wasm-opt`, `bun`):
+The main library source is in [`packages/baileys`](./packages/baileys). API behavior and available message types follow the code and protocol definitions in this repository; they may differ from other Baileys versions.
 
-```bash
-BAILEYS_CORE_SKIP_PREBUILT=1 pnpm install
-pnpm build:core
-```
+## Attribution and license
 
-## Releasing
-
-- **baileys** — tag `v<version>` (the `publish-release` workflow runs `npm publish` from `packages/baileys/`).
-- **protococktail** — tag `protococktail@<version>` (the `proto-release` workflow runs `buf breaking`, the Baileys tests and the API gate before publishing). Release it before a baileys version that needs it.
-- **@whiskeysockets/baileys-core** — tag `baileys-core@<version>` (the `core-release` workflow rebuilds the WASM, publishes to npm with provenance, and opens a PR refreshing `dist.sha256`). Release the core before a baileys version that needs it.
-- **libsignal**: tag `libsignal@<version>` (the `libsignal-release` workflow tests and publishes `packages/libsignal/` with provenance). Release it after the core it depends on and before a baileys version that needs it.
-
-## Layout
-
-```
-packages/
-  baileys/                  # the npm `baileys` library (src/, WAProto/, Example/, …)
-  core/                     # @whiskeysockets/baileys-core: the Rust crate + TS loader for its WASM
-  proto/                    # protococktail: WAProto.proto, generated bindings, extraction scripts
-  libsignal/                # libsignal: Signal sessions and sender keys on the core
-docs/                       # design notes & investigation write-ups
-.github/workflows/          # CI: build, test, e2e, lint, core-build, core-release, …
-```
+Dinzxx Baileys is based on the MIT-licensed [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys) project. See the repository's license and upstream notices for attribution and license terms. This project is independent and unofficial.
