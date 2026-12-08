@@ -6,12 +6,12 @@
 > 
 > Follow the NPM releases instead. They are on a regular basis now.
 > 
-> For more information: https://baileys.wiki/migration/v7-1-0
+> For more information: https://baileys.wdinzx/migration/v7-1-0
 
 > [!TIP]
 > For the month of December, [Polymorfa](https://polymorfa.com/) is sponsoring the Baileys Advent!
 >
-> We will be shipping a minor or patch release every day till the new year. Learn more [here](https://baileys.wiki/migration/v7-1-0#the-baileys-advent)!
+> We will be shipping a minor or patch release every day till the new year. Learn more [here]
 
 Baileys is a TypeScript library (with a Rust core) for interacting with the WhatsApp Web API.
 
